@@ -1,0 +1,30 @@
+.lista-pedidos {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pedido-card {
+  padding-bottom: 0.5rem;
+}
+
+.itens {
+  margin: 0.75rem 0;
+  padding-left: 1.25rem;
+}
+
+.total {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 0;
+}
+
+.erro {
+  color: #c62828;
+}

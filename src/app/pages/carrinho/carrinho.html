@@ -1,0 +1,67 @@
+<h1>Carrinho</h1>
+
+@if (pedidoCriado(); as pedido) {
+  <mat-card class="item-card">
+    <div class="item-info">
+      <h3>Pedido #{{ pedido.id }} criado com sucesso!</h3>
+      <p class="preco-unit">
+        Status: {{ pedido.statusPedido }} — Total: {{ formatarPreco(pedido.totalCents) }}
+      </p>
+    </div>
+    <a mat-flat-button routerLink="/">Voltar ao catálogo</a>
+  </mat-card>
+} @else if (carrinho.itens().length === 0) {
+  <p>O seu carrinho está vazio.</p>
+  <a mat-flat-button routerLink="/">Voltar ao catálogo</a>
+} @else {
+  <div class="lista-itens">
+    @for (item of carrinho.itens(); track item.produto.id) {
+      <mat-card class="item-card">
+        <div class="item-info">
+          <h3>{{ item.produto.nome }}</h3>
+          <p class="preco-unit">{{ formatarPreco(item.produto.precoCent) }} cada</p>
+        </div>
+
+        <div class="item-controles">
+          <button
+            mat-icon-button
+            (click)="carrinho.atualizarQuantidade(item.produto.id, item.quantidade - 1)"
+          >
+            <mat-icon>remove</mat-icon>
+          </button>
+          <span class="qtd">{{ item.quantidade }}</span>
+          <button
+            mat-icon-button
+            [disabled]="item.quantidade >= item.produto.qtdeEstoque"
+            (click)="carrinho.atualizarQuantidade(item.produto.id, item.quantidade + 1)"
+          >
+            <mat-icon>add</mat-icon>
+          </button>
+          <button mat-icon-button (click)="carrinho.remover(item.produto.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+
+        <div class="item-subtotal">
+          {{ formatarPreco(item.produto.precoCent * item.quantidade) }}
+        </div>
+      </mat-card>
+    }
+  </div>
+
+  <div class="resumo">
+    <p class="total">Total: <strong>{{ formatarPreco(carrinho.subtotalCent()) }}</strong></p>
+
+    @if (erro()) {
+      <p style="color: #c62828; margin: 0;">{{ erro() }}</p>
+    }
+
+    @if (clerk.user()) {
+      <button mat-flat-button [disabled]="enviando()" (click)="finalizarPedido()">
+        {{ enviando() ? 'A enviar...' : 'Finalizar pedido' }}
+      </button>
+    } @else {
+      <button mat-flat-button (click)="clerk.openSignIn()">Entrar para finalizar</button>
+    }
+  </div>
+}

@@ -1,0 +1,30 @@
+<h1>Catálogo</h1>
+
+@if (carregando()) {
+  <div class="loading">
+    <mat-spinner diameter="40" />
+  </div>
+} @else if (erro()) {
+  <p class="erro">{{ erro() }}</p>
+} @else {
+  <section class="grid">
+    @for (produto of produtos(); track produto.id) {
+      <mat-card class="card">
+        <img mat-card-image [src]="produto.imagemUrl" [alt]="produto.nome" />
+        <mat-card-header>
+          <mat-card-title>{{ produto.nome }}</mat-card-title>
+          <mat-card-subtitle>{{ produto.categoriaNome }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="descricao">{{ produto.descricao }}</p>
+          <p class="preco">{{ formatarPreco(produto.precoCent) }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-flat-button [disabled]="produto.qtdeEstoque <= 0" (click)="carrinho.adicionar(produto)">
+            {{ produto.qtdeEstoque > 0 ? 'Adicionar ao carrinho' : 'Sem estoque' }}
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    }
+  </section>
+}
