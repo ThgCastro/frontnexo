@@ -1,0 +1,50 @@
+<h1>Meus pedidos</h1>
+
+@if (!clerk.user()) {
+  <p>Faça login para ver seus pedidos.</p>
+  <button mat-flat-button (click)="clerk.openSignIn()">Entrar</button>
+} @else if (carregando()) {
+  <div class="loading">
+    <mat-spinner diameter="40" />
+  </div>
+} @else if (erro()) {
+  <p class="erro">{{ erro() }}</p>
+} @else if (pedidos().length === 0) {
+  <p>Você ainda não fez nenhum pedido.</p>
+  <a mat-flat-button routerLink="/">Ir para o catálogo</a>
+} @else {
+  <div class="lista-pedidos">
+    @for (pedido of pedidos(); track pedido.id) {
+      <mat-card class="pedido-card">
+        <mat-card-header>
+          <mat-card-title>Pedido #{{ pedido.id }}</mat-card-title>
+          <mat-card-subtitle>
+            {{ pedido.dataCriacao | date: 'dd/MM/yyyy HH:mm' }} — Status: {{ pedido.statusPedido }}
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <ul class="itens">
+            @for (item of pedido.itens; track item.produtoId) {
+              <li>
+                {{ item.quantidade }}x {{ item.produtoNome }} —
+                {{ formatarPreco(item.precoUnitarioCents) }}
+              </li>
+            }
+          </ul>
+          <p class="total">Total: <strong>{{ formatarPreco(pedido.totalCents) }}</strong></p>
+        </mat-card-content>
+        @if (pedido.statusPedido === 'PENDENTE') {
+          <mat-card-actions>
+            <button
+              mat-flat-button
+              [disabled]="pagandoId() === pedido.id"
+              (click)="pagar(pedido.id)"
+            >
+              {{ pagandoId() === pedido.id ? 'A redirecionar...' : 'Pagar agora' }}
+            </button>
+          </mat-card-actions>
+        }
+      </mat-card>
+    }
+  </div>
+}
