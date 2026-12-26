@@ -1,4 +1,4 @@
-# NEXO — Plataforma de E-commerce
+# NEXO: Plataforma de E-commerce
 
 Uma plataforma de e-commerce desenvolvida com **Angular**, projetada para oferecer uma experiência de compra intuitiva, moderna e integrada. O projeto contempla o fluxo de compra de ponta a ponta, desde a navegação pelo catálogo até a finalização do pedido, incluindo autenticação de usuários, gerenciamento de carrinho e processamento de pagamentos.
 
