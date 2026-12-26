@@ -1,6 +1,26 @@
-# Frontnexo
+## Página inicial sem login
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+![IMAGE](https://i.imgur.com/wlkx9Ok.png)
+
+## Login Clerk
+![IMAGE](https://i.imgur.com/WyI1QuR.png)
+
+## Página inicial com login
+
+![IMAGE](https://i.imgur.com/pVeth02.png)
+
+## Aba lateral do carrinho
+![IMAGE](https://i.imgur.com/s05TTtn.png)
+
+## Carrinho
+![IMAGE](https://i.imgur.com/iQdDzsX.png)
+
+## Meus pedidos
+![](https://i.imgur.com/4z16D9i.png)
+
+## Pagamento Stripe
+![](https://i.imgur.com/kaHIrom.png)
+
 
 ## Development server
 
