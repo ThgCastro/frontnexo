@@ -91,13 +91,13 @@ Tratamento visual para rotas inexistentes, mantendo a navegação consistente.
 Clone o repositório:
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/ThgCastro/frontnexo
 ```
 
 Acesse a pasta do projeto:
 
 ```bash
-cd NOME_DA_PASTA
+cd frontnexo
 ```
 
 Instale as dependências:
