@@ -1,15 +1,60 @@
-<mat-toolbar color="primary" class="toolbar">
-  <a routerLink="/" class="brand">Nexo</a>
+<mat-toolbar class="toolbar">
+  <a
+    routerLink="/"
+    routerLinkActive="active-link"
+    [routerLinkActiveOptions]="{exact: true}"
+    ariaCurrentWhenActive="page"
+    class="brand"
+  >
+    <img
+      class="brand-logo"
+      src="/logo_nexo.jpeg"
+      alt="Nexo"
+      width="2688"
+      height="1512"
+      decoding="async"
+    />
+  </a>
+
+  <span class="spacer"></span>
 
   @if (clerk.user(); as user) {
-    <span class="user-email">{{user.primaryEmailAddress?.emailAddress ?? user.id}}</span>
-    <a mat-button routerLink="/pedidos">Meus pedidos</a>
+    <span class="user-email" [title]="user.primaryEmailAddress?.emailAddress ?? user.id">
+      {{ user.primaryEmailAddress?.emailAddress ?? user.id }}
+    </span>
+    <a
+      mat-button
+      routerLink="/pedidos"
+      routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{exact: true}"
+      ariaCurrentWhenActive="page"
+      >Meus pedidos</a
+    >
     <button mat-button (click)="clerk.signOut()">Sair</button>
   } @else {
-    <a mat-button routerLink="/carrinho"><mat-icon>shopping_cart</mat-icon> {{carrinho.totalItens()}}</a>
-    <button mat-flat-button (click)="clerk.openSignIn()">Entrar</button>
+    <button mat-flat-button [disabled]="!clerk.isLoaded()" (click)="clerk.openSignIn()">Entrar</button>
   }
+
+  <a
+    mat-button
+    routerLink="/carrinho"
+    routerLinkActive="active-link"
+    [routerLinkActiveOptions]="{exact: true}"
+    ariaCurrentWhenActive="page"
+    [attr.aria-label]="'Carrinho, ' + carrinho.totalItens() + (carrinho.totalItens() === 1 ? ' item' : ' itens')"
+  >
+    <mat-icon>shopping_cart</mat-icon> {{ carrinho.totalItens() }}
+  </a>
 </mat-toolbar>
 <main class="container">
+  @if (clerk.erroInicializacao(); as mensagem) {
+    <div class="nexo-error-banner" role="alert">
+      {{ mensagem }}
+      <button mat-button type="button" (click)="clerk.reiniciar()">Tentar novamente</button>
+    </div>
+  }
   <router-outlet />
 </main>
+<footer class="site-footer">
+  <p>&copy; 2026 Nexo. Todos os direitos reservados.</p>
+</footer>

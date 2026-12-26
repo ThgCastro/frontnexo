@@ -1,1 +1,123 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globais: tokens semânticos, tipografia e utilitários alinhados ao tema M3
+   (src/material-theme.scss é carregado antes deste arquivo). */
+:root {
+  /* Aliases semânticos baseados exclusivamente em tokens M3 */
+  --nexo-surface-header: #f6f7fb;
+  --nexo-surface-footer: var(--mat-sys-surface-container-lowest);
+  --nexo-surface-page: var(--mat-sys-surface-container-low);
+  --nexo-on-surface-muted: var(--mat-sys-on-surface-variant);
+  --nexo-border-subtle: var(--mat-sys-outline-variant);
+  --nexo-card-radius: var(--mat-sys-corner-medium);
+  --nexo-error-color: var(--mat-sys-error);
+  --nexo-error-bg: var(--mat-sys-error-container);
+  --nexo-error-text: var(--mat-sys-on-error-container);
+
+  /* Pesos derivados da escala tipográfica M3 */
+  --nexo-font-weight-medium: var(--mat-sys-title-medium-weight);
+  --nexo-font-weight-bold: var(--mat-sys-label-large-weight-prominent);
+
+  /* Escala de espaçamento */
+  --nexo-space-1: 4px;
+  --nexo-space-2: 8px;
+  --nexo-space-3: 12px;
+  --nexo-space-4: 16px;
+  --nexo-space-6: 24px;
+  --nexo-space-8: 32px;
+  --nexo-space-12: 48px;
+
+  /* Container e respiro de página */
+  --nexo-container-max: 1200px;
+  --nexo-container-gutter: var(--nexo-space-4);
+  --nexo-page-padding-y: var(--nexo-space-8);
+}
+
+@media (max-width: 599px) {
+  :root {
+    --nexo-container-gutter: var(--nexo-space-3);
+    --nexo-page-padding-y: var(--nexo-space-4);
+  }
+}
+
+body {
+  background-color: var(--nexo-surface-page);
+  letter-spacing: var(--mat-sys-body-medium-tracking);
+}
+
+h1 {
+  font: var(--mat-sys-headline-large);
+  letter-spacing: var(--mat-sys-headline-large-tracking);
+  margin: 0 0 var(--nexo-space-6);
+}
+
+h2 {
+  font: var(--mat-sys-title-large);
+  letter-spacing: var(--mat-sys-title-large-tracking);
+  margin: 0 0 var(--nexo-space-4);
+}
+
+h3 {
+  font: var(--mat-sys-title-medium);
+  letter-spacing: var(--mat-sys-title-medium-tracking);
+  margin: 0;
+}
+
+:where(a, button, [tabindex]):focus-visible,
+.mat-mdc-button-base:focus-visible {
+  outline: 3px solid var(--mat-sys-on-surface);
+  outline-offset: 2px;
+}
+
+.nexo-muted {
+  color: var(--nexo-on-surface-muted);
+}
+
+.nexo-error {
+  color: var(--nexo-error-color);
+  margin: var(--nexo-space-4) 0;
+}
+
+.nexo-error-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nexo-space-3);
+  padding: var(--nexo-space-4);
+  margin: var(--nexo-space-4) 0;
+  border-radius: var(--nexo-card-radius);
+  background-color: var(--nexo-error-bg);
+  color: var(--nexo-error-text);
+  text-align: start;
+}
+
+.nexo-error-banner p {
+  margin: 0;
+}
+
+.nexo-price {
+  font: var(--mat-sys-title-large);
+  letter-spacing: var(--mat-sys-title-large-tracking);
+  font-weight: var(--nexo-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.nexo-price--compact {
+  font: var(--mat-sys-title-medium);
+  letter-spacing: var(--mat-sys-title-medium-tracking);
+  font-weight: var(--nexo-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.nexo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nexo-space-4);
+  text-align: center;
+  padding: var(--nexo-space-8) var(--nexo-space-4);
+  color: var(--nexo-on-surface-muted);
+}
+
+.nexo-empty p {
+  margin: 0;
+}
