@@ -21,6 +21,9 @@
 ## Pagamento Stripe
 ![](https://i.imgur.com/kaHIrom.png)
 
+## Sucesso pagamento
+![](https://i.imgur.com/4jpFC0G.png)
+
 
 ## Development server
 
