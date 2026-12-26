@@ -1,19 +1,19 @@
 ## Página inicial sem login
 
-![IMAGE](https://i.imgur.com/wlkx9Ok.png)
+![](https://i.imgur.com/wlkx9Ok.png)
 
 ## Login Clerk
-![IMAGE](https://i.imgur.com/WyI1QuR.png)
+![](https://i.imgur.com/WyI1QuR.png)
 
 ## Página inicial com login
 
-![IMAGE](https://i.imgur.com/pVeth02.png)
+![](https://i.imgur.com/pVeth02.png)
 
 ## Aba lateral do carrinho
-![IMAGE](https://i.imgur.com/s05TTtn.png)
+![](https://i.imgur.com/s05TTtn.png)
 
 ## Carrinho
-![IMAGE](https://i.imgur.com/iQdDzsX.png)
+![](https://i.imgur.com/iQdDzsX.png)
 
 ## Meus pedidos
 ![](https://i.imgur.com/4z16D9i.png)
@@ -24,6 +24,8 @@
 ## Sucesso pagamento
 ![](https://i.imgur.com/4jpFC0G.png)
 
+## Página não encontrada
+![](https://i.imgur.com/uIR5bV0.png)
 
 ## Development server
 
