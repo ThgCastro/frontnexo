@@ -1,22 +1,35 @@
 <h1>Carrinho</h1>
 
+@if (erro()) {
+  <div class="nexo-error-banner" role="alert">
+    <p>{{ erro() }}</p>
+    @if (pedidoCriado()) {
+      <a mat-flat-button routerLink="/pedidos">Ver meus pedidos</a>
+    }
+  </div>
+}
+
 @if (pedidoCriado(); as pedido) {
-  <mat-card class="item-card">
+  <mat-card appearance="outlined" class="confirmacao-card" role="status">
     <div class="item-info">
       <h3>Pedido #{{ pedido.id }} criado com sucesso!</h3>
       <p class="preco-unit">
-        Status: {{ pedido.statusPedido }} — Total: {{ formatarPreco(pedido.totalCents) }}
+        Status: <span class="nexo-muted">{{ pedido.statusPedido }}</span> —
+        Total: <span class="nexo-price--compact">{{ formatarPreco(pedido.totalCents) }}</span>
       </p>
     </div>
     <a mat-flat-button routerLink="/">Voltar ao catálogo</a>
   </mat-card>
 } @else if (carrinho.itens().length === 0) {
-  <p>O seu carrinho está vazio.</p>
-  <a mat-flat-button routerLink="/">Voltar ao catálogo</a>
+  <div class="nexo-empty">
+    <mat-icon aria-hidden="true">shopping_cart</mat-icon>
+    <p>O seu carrinho está vazio.</p>
+    <a mat-flat-button routerLink="/">Voltar ao catálogo</a>
+  </div>
 } @else {
   <div class="lista-itens">
     @for (item of carrinho.itens(); track item.produto.id) {
-      <mat-card class="item-card">
+      <mat-card appearance="outlined" class="item-card">
         <div class="item-info">
           <h3>{{ item.produto.nome }}</h3>
           <p class="preco-unit">{{ formatarPreco(item.produto.precoCent) }} cada</p>
@@ -25,6 +38,7 @@
         <div class="item-controles">
           <button
             mat-icon-button
+            [attr.aria-label]="'Diminuir quantidade de ' + item.produto.nome"
             (click)="carrinho.atualizarQuantidade(item.produto.id, item.quantidade - 1)"
           >
             <mat-icon>remove</mat-icon>
@@ -33,16 +47,21 @@
           <button
             mat-icon-button
             [disabled]="item.quantidade >= item.produto.qtdeEstoque"
+            [attr.aria-label]="'Aumentar quantidade de ' + item.produto.nome"
             (click)="carrinho.atualizarQuantidade(item.produto.id, item.quantidade + 1)"
           >
             <mat-icon>add</mat-icon>
           </button>
-          <button mat-icon-button (click)="carrinho.remover(item.produto.id)">
+          <button
+            mat-icon-button
+            [attr.aria-label]="'Remover ' + item.produto.nome + ' do carrinho'"
+            (click)="carrinho.remover(item.produto.id)"
+          >
             <mat-icon>delete</mat-icon>
           </button>
         </div>
 
-        <div class="item-subtotal">
+        <div class="item-subtotal nexo-price--compact">
           {{ formatarPreco(item.produto.precoCent * item.quantidade) }}
         </div>
       </mat-card>
@@ -50,18 +69,22 @@
   </div>
 
   <div class="resumo">
-    <p class="total">Total: <strong>{{ formatarPreco(carrinho.subtotalCent()) }}</strong></p>
-
-    @if (erro()) {
-      <p style="color: #c62828; margin: 0;">{{ erro() }}</p>
-    }
+    <p class="total">Total: <strong class="nexo-price">{{ formatarPreco(carrinho.subtotalCent()) }}</strong></p>
 
     @if (clerk.user()) {
-      <button mat-flat-button [disabled]="enviando()" (click)="finalizarPedido()">
+      <button
+        mat-flat-button
+        [disabled]="enviando()"
+        [attr.aria-busy]="enviando()"
+        (click)="finalizarPedido()"
+      >
         {{ enviando() ? 'A enviar...' : 'Finalizar pedido' }}
       </button>
+      @if (enviando()) {
+        <span role="status" aria-live="polite" class="nexo-muted">A enviar pedido...</span>
+      }
     } @else {
-      <button mat-flat-button (click)="clerk.openSignIn()">Entrar para finalizar</button>
+      <button mat-flat-button [disabled]="!clerk.isLoaded()" (click)="clerk.openSignIn()">Entrar para finalizar</button>
     }
   </div>
 }

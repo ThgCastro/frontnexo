@@ -1,21 +1,27 @@
 .lista-itens {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-top: 1rem;
+  gap: var(--nexo-space-3);
+  margin-top: 0;
 }
 
-.item-card {
-  display: flex;
-  flex-direction: row;
+.item-card,
+.confirmacao-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  justify-content: space-between;
-  padding: 1rem 1.5rem;
-  gap: 1rem;
+  gap: var(--nexo-space-4);
+  padding: var(--nexo-space-4);
+}
+
+.confirmacao-card {
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin-top: var(--nexo-space-4);
 }
 
 .item-info {
-  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .item-info h3 {
@@ -23,37 +29,86 @@
 }
 
 .preco-unit {
-  margin: 0.25rem 0 0;
-  opacity: 0.75;
+  margin: var(--nexo-space-1) 0 0;
+  color: var(--nexo-on-surface-muted);
 }
 
 .item-controles {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--nexo-space-1);
 }
 
 .qtd {
   min-width: 1.5rem;
   text-align: center;
-  font-weight: 600;
+  font-weight: var(--nexo-font-weight-bold);
+  font-variant-numeric: tabular-nums;
 }
 
 .item-subtotal {
   min-width: 6rem;
   text-align: right;
-  font-weight: 600;
+  white-space: nowrap;
 }
 
 .resumo {
-  margin-top: 2rem;
+  margin-top: var(--nexo-space-6);
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 1rem;
+  gap: var(--nexo-space-4);
 }
 
 .total {
-  font-size: 1.25rem;
   margin: 0;
+  text-align: right;
+}
+
+.nexo-empty mat-icon {
+  font-size: 2.5rem;
+  width: auto;
+  height: auto;
+}
+
+@media (max-width: 599px) {
+  .item-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .item-info {
+    grid-column: 1 / -1;
+  }
+
+  .item-controles {
+    gap: var(--nexo-space-2);
+    justify-content: space-between;
+  }
+
+  .item-controles button {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .item-subtotal {
+    justify-self: end;
+    min-width: 0;
+  }
+
+  .confirmacao-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .confirmacao-card a {
+    width: 100%;
+  }
+
+  .resumo {
+    align-items: stretch;
+  }
+
+  .resumo button {
+    width: 100%;
+  }
 }

@@ -7,9 +7,9 @@ const STORAGE_KEY = 'nexo_carrinho';
 export class CarrinhoService {
   readonly itens = signal<ItemCarrinho[]>(this.carregarDoStorage());
 
-  readonly totalItens = computed(() => {
-    this.itens().reduce((soma, item) => soma + item.quantidade, 0)
-  });
+  readonly totalItens = computed(() =>
+    this.itens().reduce((soma, item) => soma + item.quantidade, 0),
+  );
 
   readonly subtotalCent = computed(() =>
   this.itens().reduce((soma, item) => soma + item.produto.precoCent * item.quantidade, 0),
@@ -17,7 +17,11 @@ export class CarrinhoService {
 
   constructor() {
     effect(() => {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.itens()));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(this.itens()));
+      } catch {
+        console.warn('Não foi possível salvar o carrinho no navegador');
+      }
     });
   }
 
@@ -59,7 +63,40 @@ export class CarrinhoService {
   private carregarDoStorage(): ItemCarrinho[]{
     try {
       const salvo = localStorage.getItem(STORAGE_KEY);
-      return salvo ? (JSON.parse(salvo) as ItemCarrinho[]) : [];
+      if (!salvo) {
+        return [];
+      }
+      const parsed: unknown = JSON.parse(salvo);
+      if (!Array.isArray(parsed)) {
+        return [];
+      }
+      return parsed.filter((entrada: unknown): entrada is ItemCarrinho => {
+        if (typeof entrada !== 'object' || entrada === null || Array.isArray(entrada)) {
+          return false;
+        }
+        const item = entrada as Record<string, unknown>;
+        const produto = item['produto'];
+        const quantidade = item['quantidade'];
+        if (
+          typeof produto !== 'object' ||
+          produto === null ||
+          Array.isArray(produto) ||
+          typeof quantidade !== 'number' ||
+          !Number.isFinite(quantidade) ||
+          quantidade <= 0
+        ) {
+          return false;
+        }
+        const dadosProduto = produto as Record<string, unknown>;
+        return (
+          typeof dadosProduto['id'] === 'number' &&
+          Number.isFinite(dadosProduto['id']) &&
+          typeof dadosProduto['precoCent'] === 'number' &&
+          Number.isFinite(dadosProduto['precoCent']) &&
+          typeof dadosProduto['qtdeEstoque'] === 'number' &&
+          Number.isFinite(dadosProduto['qtdeEstoque'])
+        );
+      });
     } catch{
       return [];
     }

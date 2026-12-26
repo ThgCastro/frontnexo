@@ -1,12 +1,9 @@
 import { Routes } from '@angular/router';
-import {Catalogo} from './pages/catalogo/catalogo';
-import {Carrinho} from './pages/carrinho/carrinho';
-import {Pedidos} from './pages/pedidos/pedidos';
-import {Sucesso} from './pages/sucesso/sucesso';
 
 export const routes: Routes = [
-  {path: '', component: Catalogo},
-  {path: 'carrinho', component: Carrinho},
-  {path: 'pedidos', component: Pedidos},
-  { path: 'sucesso', component: Sucesso },
+  {path: '', loadComponent: () => import('./pages/catalogo/catalogo').then((m) => m.Catalogo)},
+  {path: 'carrinho', loadComponent: () => import('./pages/carrinho/carrinho').then((m) => m.Carrinho)},
+  {path: 'pedidos', loadComponent: () => import('./pages/pedidos/pedidos').then((m) => m.Pedidos)},
+  { path: 'sucesso', loadComponent: () => import('./pages/sucesso/sucesso').then((m) => m.Sucesso) },
+  { path: '**', loadComponent: () => import('./pages/nao-encontrado/nao-encontrado').then((m) => m.NaoEncontrado) },
 ];

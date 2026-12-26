@@ -13,7 +13,6 @@ export const appConfig: ApplicationConfig = {
       const clerkService = inject(ClerkService);
       return clerkService.init();
     }),
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(routes)
+    provideBrowserGlobalErrorListeners()
   ]
 };

@@ -1,36 +1,38 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.5rem;
-  margin-top: 1rem;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-}
-
-.card mat-card-content {
-  flex: 1;
-}
-
-.descricao {
-  margin-top: 0.75rem;
-  opacity: 0.85;
-}
-
-.preco {
-  margin-top: 0.5rem;
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.loading {
-  display: flex;
-  justify-content: center;
-  padding: 3rem 0;
-}
-
-.erro {
-  color: #c62828;
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:var(--nexo-space-6);margin-top:0}
+.card{display:flex;flex-direction:column;overflow:hidden}
+.imagem-produto,.imagem-placeholder{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;object-fit:cover;width:100%;margin:0;background:var(--mat-sys-surface-container)}
+.imagem-placeholder{color:var(--nexo-on-surface-muted)}
+.imagem-placeholder mat-icon{font-size:2.5rem;width:auto;height:auto}
+.card mat-card-content{flex:1;display:flex;flex-direction:column}
+.descricao{margin:var(--nexo-space-2) 0 var(--nexo-space-3);overflow-wrap:anywhere}
+.card mat-card-content .preco{margin-top:auto}
+.card mat-card-actions{display:flex;flex-direction:column;gap:var(--nexo-space-3);padding-inline:var(--nexo-space-4);padding-bottom:var(--nexo-space-4)}
+.card mat-card-actions .btn-adicionar{width:100%}
+.btn-conteudo{display:inline-flex;align-items:center;gap:var(--nexo-space-1)}
+.quantidade-linha{display:flex;align-items:center;justify-content:space-between;gap:var(--nexo-space-2)}
+.quantidade-controles,.drawer-item-controles{display:flex;align-items:center;gap:var(--nexo-space-1)}
+.quantidade-controles button,.drawer-item-controles button,.drawer-topo button{flex:0 0 44px;width:44px;height:44px}
+.quantidade-valor{width:3.5rem;min-height:44px;text-align:center;font-variant-numeric:tabular-nums;font-weight:var(--nexo-font-weight-bold);border:1px solid var(--nexo-border-subtle);border-radius:var(--nexo-card-radius);background:var(--mat-sys-surface);color:var(--mat-sys-on-surface);appearance:textfield}
+.quantidade-valor::-webkit-inner-spin-button,.quantidade-valor::-webkit-outer-spin-button{appearance:none;margin:0}
+.quantidade-valor:focus-visible{outline:3px solid var(--mat-sys-on-surface);outline-offset:2px}
+@keyframes nexo-botao-adicionado{0%{transform:scale(1)}45%{transform:scale(1.04)}100%{transform:scale(1)}}
+.btn-adicionar.adicionado{animation:nexo-botao-adicionado 420ms ease-out}
+.drawer-backdrop,.carrinho-lateral{visibility:hidden;transition:250ms ease-out}
+.drawer-backdrop{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--mat-sys-on-surface) 38%,transparent);opacity:0}
+.drawer-backdrop.aberto{opacity:1;visibility:visible}
+.carrinho-lateral{position:fixed;inset:0 0 0 auto;z-index:100;display:flex;flex-direction:column;width:min(420px,100vw);background:var(--mat-sys-surface);box-shadow:-8px 0 24px color-mix(in srgb,var(--mat-sys-on-surface) 18%,transparent);transform:translateX(100%)}
+.carrinho-lateral.aberto{transform:translateX(0);visibility:visible}
+.drawer-topo{display:flex;align-items:center;justify-content:space-between;padding:var(--nexo-space-3) var(--nexo-space-4);border-bottom:1px solid var(--nexo-border-subtle)}
+.drawer-topo h2{margin:0}
+.drawer-itens{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:var(--nexo-space-3);padding:var(--nexo-space-4)}
+.drawer-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--nexo-space-2);padding:var(--nexo-space-3);border:1px solid var(--nexo-border-subtle);border-radius:var(--nexo-card-radius)}
+.drawer-item-info{min-width:0;overflow-wrap:anywhere}
+.drawer-item-info h3{margin:0}
+.drawer-item-controles{grid-column:1}
+.drawer-item-controles .qtd{min-width:1.5rem;text-align:center;font-weight:var(--nexo-font-weight-bold)}
+.drawer-item-subtotal{grid-column:2;grid-row:2;align-self:center;justify-self:end;white-space:nowrap}
+.drawer-rodape{display:flex;flex-direction:column;gap:var(--nexo-space-2);padding:var(--nexo-space-4);border-top:1px solid var(--nexo-border-subtle)}
+.drawer-total{margin:0 0 var(--nexo-space-2);text-align:right}
+.estado-carregamento,.estado-erro{display:flex;flex-direction:column;align-items:center;gap:var(--nexo-space-4);padding:var(--nexo-space-8) 0;text-align:center}
+.estado-erro .nexo-error-banner{margin:0}
+@media (prefers-reduced-motion:reduce){.drawer-backdrop,.carrinho-lateral{transition:none}.btn-adicionar.adicionado{animation:none}}

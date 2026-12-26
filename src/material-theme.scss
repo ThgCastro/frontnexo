@@ -17,6 +17,15 @@ html {
       density: 0,
     )
   );
+
+  // Overrides de tokens de componente apontando para tokens M3 do sistema.
+  --mat-toolbar-container-background-color: var(--nexo-surface-header);
+  --mat-toolbar-container-text-color: var(--mat-sys-on-surface);
+  --mat-card-subtitle-text-color: var(--mat-sys-on-surface-variant);
+  --mat-card-elevated-container-shape: var(--mat-sys-corner-medium);
+  --mat-card-elevated-container-color: var(--mat-sys-surface-container-lowest);
+  --mat-button-filled-disabled-label-text-color: color-mix(in srgb, var(--mat-sys-on-surface) 55%, transparent);
+  --mat-progress-spinner-active-indicator-color: var(--mat-sys-primary);
 }
 
 body {

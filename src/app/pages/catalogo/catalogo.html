@@ -1,30 +1,191 @@
 <h1>Catálogo</h1>
 
 @if (carregando()) {
-  <div class="loading">
-    <mat-spinner diameter="40" />
+  <div class="estado-carregamento" role="status" aria-live="polite">
+    <mat-spinner diameter="40" aria-label="Carregando produtos" />
+    <span class="nexo-muted">Carregando produtos...</span>
   </div>
 } @else if (erro()) {
-  <p class="erro">{{ erro() }}</p>
+  <div class="estado-erro">
+    <div class="nexo-error-banner" role="alert">
+      <p>{{ erro() }}</p>
+      <button mat-flat-button (click)="carregar()">Tentar novamente</button>
+    </div>
+  </div>
+} @else if (produtos().length === 0) {
+  <div class="nexo-empty">
+    <p>Nenhum produto disponível no momento.</p>
+    <button mat-flat-button (click)="carregar()">Atualizar</button>
+  </div>
 } @else {
   <section class="grid">
     @for (produto of produtos(); track produto.id) {
       <mat-card class="card">
-        <img mat-card-image [src]="produto.imagemUrl" [alt]="produto.nome" />
+        @if (falhouImagem(produto.id)) {
+          <div class="imagem-placeholder" role="img" [attr.aria-label]="produto.nome">
+            <mat-icon aria-hidden="true">image</mat-icon>
+          </div>
+        } @else {
+          <img
+            mat-card-image
+            class="imagem-produto"
+            [src]="produto.imagemUrl"
+            [alt]="produto.nome"
+            loading="lazy"
+            (error)="marcarImagemComErro(produto.id)"
+          />
+        }
         <mat-card-header>
           <mat-card-title>{{ produto.nome }}</mat-card-title>
           <mat-card-subtitle>{{ produto.categoriaNome }}</mat-card-subtitle>
         </mat-card-header>
         <mat-card-content>
-          <p class="descricao">{{ produto.descricao }}</p>
-          <p class="preco">{{ formatarPreco(produto.precoCent) }}</p>
+          <p class="descricao nexo-muted">{{ produto.descricao }}</p>
+          <p class="preco nexo-price">{{ formatarPreco(produto.precoCent) }}</p>
         </mat-card-content>
         <mat-card-actions>
-          <button mat-flat-button [disabled]="produto.qtdeEstoque <= 0" (click)="carrinho.adicionar(produto)">
-            {{ produto.qtdeEstoque > 0 ? 'Adicionar ao carrinho' : 'Sem estoque' }}
+          @if (produto.qtdeEstoque > 0) {
+            <div class="quantidade-linha">
+              <label class="quantidade-label nexo-muted" [for]="'qtd-' + produto.id">Quantidade</label>
+              <div class="quantidade-controles">
+                <button
+                  mat-icon-button
+                  type="button"
+                  [disabled]="quantidadeDo(produto) <= 1"
+                  [attr.aria-label]="'Diminuir quantidade de ' + produto.nome"
+                  (click)="alterarQuantidade(produto, -1)"
+                >
+                  <mat-icon>remove</mat-icon>
+                </button>
+                <input
+                  #campoQuantidade
+                  class="quantidade-valor"
+                  type="number"
+                  inputmode="numeric"
+                  [id]="'qtd-' + produto.id"
+                  [min]="1"
+                  [max]="produto.qtdeEstoque"
+                  [value]="quantidadeDo(produto)"
+                  [attr.aria-label]="'Quantidade de ' + produto.nome"
+                  (change)="definirQuantidade(produto, campoQuantidade)"
+                />
+                <button
+                  mat-icon-button
+                  type="button"
+                  [disabled]="quantidadeDo(produto) >= produto.qtdeEstoque"
+                  [attr.aria-label]="'Aumentar quantidade de ' + produto.nome"
+                  (click)="alterarQuantidade(produto, 1)"
+                >
+                  <mat-icon>add</mat-icon>
+                </button>
+              </div>
+            </div>
+          }
+          <button
+            mat-flat-button
+            class="btn-adicionar"
+            [class.adicionado]="adicionadoId() === produto.id"
+            [disabled]="produto.qtdeEstoque <= 0"
+            (click)="adicionar(produto)"
+          >
+            @if (adicionadoId() === produto.id) {
+              <span class="btn-conteudo"><mat-icon aria-hidden="true">check</mat-icon> Adicionado!</span>
+            } @else {
+              <span class="btn-conteudo">
+                {{ produto.qtdeEstoque > 0 ? 'Adicionar ao carrinho' : 'Sem estoque' }}
+              </span>
+            }
           </button>
         </mat-card-actions>
       </mat-card>
     }
   </section>
 }
+
+<div
+  class="drawer-backdrop"
+  [class.aberto]="carrinhoAberto()"
+  aria-hidden="true"
+  (click)="fecharCarrinho()"
+></div>
+<aside
+  #painelCarrinho
+  class="carrinho-lateral"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="titulo-carrinho"
+  tabindex="-1"
+  cdkTrapFocus
+  [cdkTrapFocusAutoCapture]="carrinhoAberto()"
+  [class.aberto]="carrinhoAberto()"
+  [attr.aria-hidden]="!carrinhoAberto()"
+  [attr.inert]="carrinhoAberto() ? null : ''"
+>
+  <div class="drawer-topo">
+    <h2 id="titulo-carrinho">Carrinho</h2>
+    <button
+      mat-icon-button
+      type="button"
+      aria-label="Fechar carrinho"
+      (click)="fecharCarrinho()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  @if (carrinho.itens().length === 0) {
+    <div class="nexo-empty">
+      <mat-icon aria-hidden="true">shopping_cart</mat-icon>
+      <p>O seu carrinho está vazio.</p>
+    </div>
+  } @else {
+    <div class="drawer-itens">
+      @for (item of carrinho.itens(); track item.produto.id) {
+        <div class="drawer-item">
+          <div class="drawer-item-info">
+            <h3>{{ item.produto.nome }}</h3>
+            <p class="nexo-muted">{{ formatarPreco(item.produto.precoCent) }} cada</p>
+          </div>
+          <div class="drawer-item-controles">
+            <button
+              mat-icon-button
+              type="button"
+              [attr.aria-label]="'Diminuir quantidade de ' + item.produto.nome"
+              (click)="carrinho.atualizarQuantidade(item.produto.id, item.quantidade - 1)"
+            >
+              <mat-icon>remove</mat-icon>
+            </button>
+            <span class="qtd">{{ item.quantidade }}</span>
+            <button
+              mat-icon-button
+              type="button"
+              [disabled]="item.quantidade >= item.produto.qtdeEstoque"
+              [attr.aria-label]="'Aumentar quantidade de ' + item.produto.nome"
+              (click)="carrinho.atualizarQuantidade(item.produto.id, item.quantidade + 1)"
+            >
+              <mat-icon>add</mat-icon>
+            </button>
+            <button
+              mat-icon-button
+              type="button"
+              [attr.aria-label]="'Remover ' + item.produto.nome + ' do carrinho'"
+              (click)="carrinho.remover(item.produto.id)"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+          <div class="drawer-item-subtotal nexo-price--compact">
+            {{ formatarPreco(item.produto.precoCent * item.quantidade) }}
+          </div>
+        </div>
+      }
+    </div>
+    <div class="drawer-rodape">
+      <p class="drawer-total">
+        Total: <strong class="nexo-price">{{ formatarPreco(carrinho.subtotalCent()) }}</strong>
+      </p>
+      <a mat-flat-button routerLink="/carrinho" (click)="fecharCarrinho()">Ver carrinho</a>
+      <button mat-button type="button" (click)="fecharCarrinho()">Continuar comprando</button>
+    </div>
+  }
+</aside>
