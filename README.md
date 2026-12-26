@@ -1,19 +1,8 @@
 # NEXO: Plataforma de E-commerce
 
-Uma plataforma de e-commerce desenvolvida com **Angular**, projetada para oferecer uma experiência de compra intuitiva, moderna e integrada. O projeto contempla o fluxo de compra de ponta a ponta, desde a navegação pelo catálogo até a finalização do pedido, incluindo autenticação de usuários, gerenciamento de carrinho e processamento de pagamentos.
+O NEXO foi desenvolvido para aplicar conhecimentos de desenvolvimento Front-end na construção de uma plataforma de e-commerce, explorando autenticação, integração com serviços externos, gerenciamento da experiência de compra e fluxo de pagamentos.
 
-Mais do que uma interface de loja virtual, o NEXO reúne funcionalidades que simulam uma experiência real de compra e permitem demonstrar, na prática, conhecimentos em desenvolvimento Front-end, integração com serviços externos e construção de aplicações web.
-
-## Funcionalidades
-
-- **Navegação sem autenticação:** visitantes podem acessar a página inicial e explorar a loja sem realizar login.
-- **Autenticação com Clerk:** integração para autenticação e gerenciamento de acesso dos usuários.
-- **Experiência personalizada:** página inicial adaptada para usuários autenticados.
-- **Carrinho de compras:** acesso rápido aos produtos adicionados por meio de uma aba lateral e visualização em uma página dedicada.
-- **Gerenciamento de pedidos:** consulta dos pedidos realizados pelo usuário.
-- **Integração com Stripe:** fluxo de pagamento integrado para concluir as compras.
-- **Confirmação de pagamento:** página de retorno apresentada após a conclusão bem-sucedida do pagamento.
-- **Tratamento de rotas:** página personalizada para endereços não encontrados.
+O projeto demonstra a construção de uma aplicação que conecta diferentes funcionalidades em uma jornada de compra integrada, além de proporcionar experiência prática com Angular, TypeScript e serviços utilizados em aplicações web modernas.
 
 ## Tecnologias utilizadas
 
@@ -23,7 +12,6 @@ Mais do que uma interface de loja virtual, o NEXO reúne funcionalidades que sim
 | **TypeScript** | Implementação da lógica da aplicação com tipagem estática. |
 | **Clerk** | Autenticação e gerenciamento de usuários. |
 | **Stripe** | Integração com o fluxo de pagamentos. |
-| **Vitest** | Execução dos testes unitários. |
 
 ## Demonstração da aplicação
 
@@ -112,7 +100,7 @@ npm install
 ng serve
 ```
 
-Após iniciar o servidor, acesse [http://localhost:4200/](http://localhost:4200/). A aplicação será atualizada automaticamente sempre que alterações forem realizadas nos arquivos do projeto.
+Após iniciar o servidor, acesse [http://localhost:4200/](http://localhost:4200/).
 
 ### Gerar build de produção
 
@@ -122,19 +110,7 @@ ng build
 
 Os arquivos de build serão gerados no diretório `dist/`.
 
-### Executar testes unitários
-
-```bash
-ng test
-```
-
-Os testes unitários são executados com o Vitest.
-
-## Objetivo do projeto
-
-O NEXO foi desenvolvido para aplicar conhecimentos de desenvolvimento Front-end na construção de uma plataforma de e-commerce, explorando autenticação, integração com serviços externos, gerenciamento da experiência de compra e fluxo de pagamentos.
-
-O projeto demonstra a construção de uma aplicação que conecta diferentes funcionalidades em uma jornada de compra integrada, além de proporcionar experiência prática com Angular, TypeScript e serviços utilizados em aplicações web modernas.## Página inicial sem login
+## Página inicial sem login
 
 ![](https://i.imgur.com/wlkx9Ok.png)
 
